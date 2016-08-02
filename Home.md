@@ -75,4 +75,4 @@ API:
 
 <a href="https://github.com/Chilikov/frameLoader/tree/master/example/basic">Пример использования простого подключения фрейма.</a>
 
-Пример создания javascript API для своего продукта, который подключается через фрейм.
+<a href="https://github.com/Chilikov/frameLoader/wiki/Product-API">Пример создания javascript API для своего продукта, который подключается через фрейм.</a>
