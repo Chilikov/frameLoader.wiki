@@ -3,7 +3,7 @@
 
 ### Целевая страница (<a href="https://github.com/Chilikov/frameLoader/tree/master/example/productAPI/client/index.html">`client/index.html`</a>)
 Для подключения АПИ на целевой странице используется код аналогичный подключению любого виджета.
-<pre>
+<pre lang="javascript">
 window.productAPICallBack = function (ProductAPI) {
 
     window.product = ProductAPI.init({
@@ -29,7 +29,7 @@ window.productAPICallBack = function (ProductAPI) {
 
 ### ProductAPI (<a href="https://github.com/Chilikov/frameLoader/tree/master/example/productAPI/client/productAPI.js">client/productAPI.js</a>)
 Класс для создания АПИ продукта.
-<pre>
+<pre lang="javascript">
 var ProductAPI = function (options) {
     options = options || {};
     this.options = options;
@@ -50,7 +50,7 @@ var ProductAPI = function (options) {
 `ProductAPI.send(data)` (function) метод для отправки `data` (object) фрейму.
 
 `ProductAPI.toHome()` (function) метод для навигации внутри фрейма. Отправляет сообщение фрейму с типом `navigate`, и свойством `to` которое содержит ключевое слово - назначение. Реакция на данное сообщение должна быть пределена во `frame/frame.js`.
-<pre>
+<pre lang="javascript">
 toHome: function () {
     this.frame.send({
         type: 'navigate',
@@ -60,7 +60,7 @@ toHome: function () {
 </pre>
 
 `ProductAPI.init()` (static function) статическая функция для инициализации `ProductAPI`. 
-<pre>
+<pre lang="javascript">
 ProductAPI.init = function (options) {
     options = options || {};
 
@@ -74,21 +74,21 @@ ProductAPI.init = function (options) {
 Для инициализации на стороне фрейма используется `FrameListener`.
 
 ### Frame.js (<a href="https://github.com/Chilikov/frameLoader/tree/master/example/productAPI/frame/frame.js">frame/frame.js</a>)
-<pre>
+<pre lang="javascript">
 listener = new FrameListener();
 </pre>
 Данный код позволяет установить связь целевого окна с `iframe`.
 
 Слушатели сообщений от целевого окна могут быть добавлены при необходимости.
 
-<pre>
+<pre lang="javascript">
 listener.on('load', function () {
     listener.style({width: '100%', height: '300px'});
 });
 </pre>
 Слушатель события `load` устанавливает начальные размеры `iframe` как только связь с фреймом будет установлена.
 
-<pre>
+<pre lang="javascript">
 listener.on('message', function (data) {
     document.querySelector('#inbox').innerHTML = data.message || '';
 });
