@@ -3,7 +3,7 @@
 
 ### frameLoader.js
 Модуль для непосредственного управления `iframe`. Подключается на целевой странице. Инициализация:
-<pre>
+<pre lang="javascript">
 fl = new FrameLoader({
     url: 'frame.html',
     el: '#frameContainer',
@@ -25,7 +25,7 @@ fl = new FrameLoader({
 `frameListener.js`. Должен быть уникальным для каждого подключенного фрейма. По умолчанию генерируется на основании `url`.
 
 Экземпляр FrameLoader (`fl`) имеет <a href="http://backbonejs.ru/#Events" target="_blank">EventEmitter</a>  и генерирует события `message`, `message:[type]` и `load` соответственно. Подписка на эти события аналогична <a href="http://backbonejs.ru/#Events" target="_blank">Backbone.Events</a>.
-<pre>
+<pre lang="javascript">
 fl.on('message', function (data) {
 // событие срабатывает каждый раз когда фрейм присылает сообщение 
 } );
@@ -43,7 +43,7 @@ fl.on('load', function () {
 API:
 
 `send(data)` (function) отправка данных фрейму. `data` (object) данные.
-<pre>
+<pre lang="javascript">
 // обычное сообщение
 fl.send({message: 'Text message'});
 
@@ -57,7 +57,7 @@ fl.send({message: 'Text message', type: 'typeName'});
 
 ### frameListener.js
 Модуль для связи `iframe` с целевой страницей. Подключается внутри `iframe`. Инициализация:
-<pre>
+<pre lang="javascript">
 fl = new FrameListener();
 </pre>
 
