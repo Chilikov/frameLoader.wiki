@@ -73,6 +73,6 @@ API:
 
 `style(cssProperties)` (function) отправка стилей корневому элементу `iframe`. `cssProperties` (object) CSS стили, которые будут установлены в `HTMLElement.style`.
 
-Пример использования простого подключения фрейма.
+<a href="https://github.com/Chilikov/frameLoader/tree/master/example/basic">Пример использования простого подключения фрейма.</a>
 
 Пример создания javascript API для своего продукта, который подключается через фрейм.
